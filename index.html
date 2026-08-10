@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markey - Ficha Única de Cobertura</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR SUPERIOR (Estilo original Markey) -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo-container">
+        <span class="logo-qa">QA</span>
+        <span class="logo-plus">+</span>
+        <span class="logo-sg">SG</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item">Archivo</a>
+        <a href="#" class="nav-item">Agendas</a>
+        <a href="#" class="nav-item">Admisión</a>
+        <a href="#" class="nav-item active">Nomenclador</a>
+        <a href="#" class="nav-item">Facturación</a>
+        <a href="#" class="nav-item">Reportes</a>
+        <a href="#" class="nav-item">Sistema</a>
+      </nav>
+    </div>
+    <div class="navbar-right">
+      <span class="environment-badge">ENTORNO DE PRUEBAS</span>
+      <i class="fa-solid fa-star fav-icon"></i>
+      <i class="fa-solid fa-gear settings-icon"></i>
+      <div class="user-profile">
+        <i class="fa-solid fa-user-tie user-avatar"></i>
+        <span class="user-name">OTAMENDI IRIANI MARIA PILAR</span>
+        <i class="fa-solid fa-chevron-down user-caret"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="app-container">
+    
+    <!-- BARRA LATERAL (Sidebar de la Cobertura) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="coverage-badge-large">
+          <i class="fa-solid fa-hospital-user"></i>
+        </div>
+        <div class="sidebar-coverage-info">
+          <h3 id="sidebar-cobertura-sigla">OSDE</h3>
+          <p id="sidebar-cobertura-nombre">Obra Social de Ejecutivos</p>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-target="section-general">
+          <a href="#">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Datos de Cobertura</span>
+          </a>
+          <span class="menu-badge badge-gray"><i class="fa-solid fa-check"></i></span>
+        </li>
+        <li class="menu-item" data-target="section-planes">
+          <a href="#">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Planes asociados</span>
+          </a>
+          <span class="menu-badge badge-orange" id="badge-planes-count">6</span>
+        </li>
+        <li class="menu-item" data-target="section-prestaciones">
+          <a href="#">
+            <i class="fa-solid fa-notes-medical"></i>
+            <span>Mensajes por Prestación</span>
+          </a>
+          <span class="menu-badge badge-orange" id="badge-prestaciones-count">4</span>
+        </li>
+        <li class="menu-item" data-target="section-autorizaciones">
+          <a href="#">
+            <i class="fa-solid fa-key"></i>
+            <span>Autorizaciones</span>
+          </a>
+          <span class="menu-badge badge-orange" id="badge-autorizaciones-count">1</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary-outline btn-block" id="btn-back-coberturas">
+          <i class="fa-solid fa-arrow-left"></i> Volver a Coberturas
+        </button>
+      </div>
+    </aside>
+
+    <!-- PANEL CENTRAL DE CONTENIDO -->
+    <section class="main-content">
+      
+      <!-- SUBHEADER DE FICHA -->
+      <div class="content-header">
+        <div class="header-title-area">
+          <span class="breadcrumb">Archivo &gt; Coberturas &gt; Ficha Única</span>
+          <h1 id="main-cobertura-titulo">OSDE - OBRA SOCIAL DE EMPRESARIOS</h1>
+        </div>
+        <div class="header-actions">
+          <span class="status-indicator active">Activo</span>
+          <button class="btn btn-primary" id="btn-global-save">
+            <i class="fa-solid fa-floppy-disk"></i> Grabar Ficha
+          </button>
+        </div>
+      </div>
+
+      <!-- SECCIONES DINÁMICAS (Se muestran/ocultan por JS) -->
+      
+      <!-- SECCIÓN 1: DATOS GENERALES Y MENSAJES DE ADMISIÓN/TURNOS -->
+      <div id="section-general" class="content-section active">
+        <div class="card">
+          <div class="card-header">
+            <h2>Datos Generales e Identificación</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group col-6">
+                <label for="input-razon-social">Razón Social</label>
+                <input type="text" id="input-razon-social" value="OSDE (ORGANIZACIÓN DE SERVICIOS DIRECTOS EMPRESARIOS)">
+              </div>
+              <div class="form-group col-3">
+                <label for="input-fantasia">Nombre Fantasía</label>
+                <input type="text" id="input-fantasia" value="OSDE">
+              </div>
+              <div class="form-group col-3">
+                <label for="input-cuit">CUIT</label>
+                <input type="text" id="input-cuit" value="30-54637128-5">
+              </div>
+              
+              <div class="form-group col-4">
+                <label for="input-direccion">Dirección</label>
+                <input type="text" id="input-direccion" value="Av. Leandro N. Alem 1067">
+              </div>
+              <div class="form-group col-3">
+                <label for="input-localidad">Localidad</label>
+                <input type="text" id="input-localidad" value="CIUDAD DE BUENOS AIRES">
+              </div>
+              <div class="form-group col-3">
+                <label for="input-codigo-interno">Código Interno</label>
+                <input type="text" id="input-codigo-interno" value="226" readonly class="input-readonly">
+              </div>
+              <div class="form-group col-2">
+                <label for="input-validador">Validador En Línea</label>
+                <select id="input-validador">
+                  <option value="SELECCIONAR">SELECCIONAR</option>
+                  <option value="IMED" selected>IMED (En línea)</option>
+                  <option value="TRADITUM">TRADITUM</option>
+                  <option value="SIFAP">SIFAP</option>
+                  <option value="SIN_VALIDACION">Sin Validación</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header flex-header">
+            <div>
+              <h2>Mensajes y Alertas Generales de Cobertura</h2>
+              <p class="section-desc">Defina los mensajes generales que aplican a toda la cobertura según el público destinatario.</p>
+            </div>
+            <span class="badge-neutral">Configuración Global</span>
+          </div>
+          <div class="card-body">
+            <div class="alert-config-grid">
+              
+              <!-- MENSAJE ADMISIÓN (ADMINISTRATIVO) -->
+              <div class="alert-box-edit admin-alert">
+                <div class="alert-box-title">
+                  <span class="audience-badge badge-admin">
+                    <i class="fa-solid fa-user-gear"></i> Público: Administrativo (Admisión)
+                  </span>
+                  <span class="info-help">Se muestra al recepcionar al paciente en la sede.</span>
+                </div>
+                <textarea id="msg-general-admision" placeholder="Ingrese el mensaje para el personal de admisión..." rows="4">Asegurar lectura de credencial digital desde la App de OSDE. Validar vigencia y documento físico sin excepción.</textarea>
+              </div>
+
+              <!-- MENSAJE TURNOS (PACIENTE) -->
+              <div class="alert-box-edit patient-alert">
+                <div class="alert-box-title">
+                  <span class="audience-badge badge-patient">
+                    <i class="fa-solid fa-hospital-user"></i> Público: Paciente (Turnos / Portal)
+                  </span>
+                  <span class="info-help">Se muestra al paciente al reservar su turno online o terminal.</span>
+                </div>
+                <textarea id="msg-general-turnos" placeholder="Ingrese el mensaje que verá el paciente al reservar..." rows="4">Recuerde presentarse con su credencial virtual activa en su celular y su DNI físico 15 minutos antes de su turno.</textarea>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Contrato General (Auditoría e Interno)</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="msg-contrato-general">Detalle de Contrato / Norma General</label>
+              <textarea id="msg-contrato-general" placeholder="Ingrese las cláusulas o especificaciones generales del contrato..." rows="5">Cubre consultas en consultorios externos al 100%. Prácticas de alta complejidad requieren autorización previa en todos los planes excepto planes de la serie 400 y superiores. Vigencia del contrato renovada el 01/01/2026.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: PLANES ASOCIADOS -->
+      <div id="section-planes" class="content-section">
+        <div class="card">
+          <div class="card-header flex-header">
+            <div>
+              <h2>Planes de la Cobertura</h2>
+              <p class="section-desc">Gestione los planes de OSDE y configure sus alertas específicas de admisión.</p>
+            </div>
+            <button class="btn btn-secondary" id="btn-add-plan">
+              <i class="fa-solid fa-plus"></i> Nuevo Plan
+            </button>
+          </div>
+          <div class="card-body">
+            
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-planes" placeholder="Buscar plan por nombre o código...">
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table" id="table-planes">
+                <thead>
+                  <tr>
+                    <th width="40"><input type="checkbox" id="select-all-planes"></th>
+                    <th>Plan</th>
+                    <th width="120">Cod. Interno</th>
+                    <th>Mensaje General Admisión (Normas Operativas por Plan)</th>
+                    <th width="150">Formato Afiliado</th>
+                    <th width="100">Estado</th>
+                    <th width="100">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-planes">
+                  <!-- Inyectado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: NORMAS POR PRESTACIÓN (REGLAS SIMPLIFICADAS) -->
+      <div id="section-prestaciones" class="content-section">
+        <div class="card">
+          <div class="card-header flex-header">
+            <div>
+              <h2>Mensajes y Reglas por Prestación (Normas Operativas)</h2>
+              <p class="section-desc">Configure alertas particulares, bloqueos o condiciones para prácticas y consultas específicas.</p>
+            </div>
+            <button class="btn btn-orange" id="btn-new-rule">
+              <i class="fa-solid fa-plus"></i> Nueva Regla por Prestación
+            </button>
+          </div>
+          <div class="card-body">
+            
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-prestaciones" placeholder="Buscar por código de prestación o descripción...">
+              </div>
+              <div class="filter-actions">
+                <select id="filter-audience">
+                  <option value="ALL">Todos los destinatarios</option>
+                  <option value="ADMIN">Solo Administrativos</option>
+                  <option value="PATIENT">Solo Pacientes</option>
+                  <option value="BOTH">Ambos públicos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table" id="table-prestaciones">
+                <thead>
+                  <tr>
+                    <th>Prestación</th>
+                    <th>Destinatario</th>
+                    <th>Mensaje Administrativo</th>
+                    <th>Mensaje Paciente</th>
+                    <th width="130">Acciones Turno</th>
+                    <th width="130">Acciones Admisión</th>
+                    <th width="100">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-prestaciones">
+                  <!-- Inyectado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 4: AUTORIZACIONES -->
+      <div id="section-autorizaciones" class="content-section">
+        <div class="card">
+          <div class="card-header flex-header">
+            <div>
+              <h2>Gestión de Autorizaciones Especiales</h2>
+              <p class="section-desc">Defina qué prácticas o grupos de prácticas requieren validación / autorización obligatoria previa.</p>
+            </div>
+            <button class="btn btn-secondary" id="btn-new-authorization">
+              <i class="fa-solid fa-plus"></i> Nueva Autorización
+            </button>
+          </div>
+          <div class="card-body">
+            
+            <div class="table-container">
+              <table class="data-table" id="table-autorizaciones">
+                <thead>
+                  <tr>
+                    <th>Descripción de Autorización</th>
+                    <th>Vigencia</th>
+                    <th>Tiempo Gestión (hs)</th>
+                    <th>Prestaciones Asociadas</th>
+                    <th width="100">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-autorizaciones">
+                  <!-- Inyectado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL: NUEVA REGLA POR PRESTACIÓN (PROPUESTA B - PASOS REDUCIDOS) -->
+  <div class="modal-backdrop" id="modal-rule">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-notes-medical"></i> Configurar Reglas y Mensajes por Prestación</h3>
+        <button class="modal-close" id="btn-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- SELECCIÓN DE PRESTACIONES -->
+        <div class="form-group">
+          <label>1. Seleccionar Prestación (Búsqueda Múltiple)</label>
+          <div class="multiselect-container">
+            <div class="search-box no-border">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" id="modal-search-prestaciones" placeholder="Escriba código o nombre de la práctica (ej: 420101, ecografía)...">
+            </div>
+            <!-- Lista de sugerencias para autocompletar -->
+            <div class="autocomplete-dropdown" id="modal-autocomplete-results">
+              <!-- Inyectado por JS -->
+            </div>
+            <!-- Chips de prestaciones seleccionadas -->
+            <div class="selected-chips" id="modal-selected-chips">
+              <!-- Inyectado por JS -->
+            </div>
+          </div>
+          <span class="info-help">Puede seleccionar más de una prestación para aplicarles el mismo mensaje simultáneamente.</span>
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- DESTINATARIOS Y TEXTO -->
+        <div class="form-group">
+          <label>2. Configuración de Mensajes por Público Destinatario</label>
+          
+          <div class="switch-grid">
+            <!-- Columna Administrativo -->
+            <div class="switch-card">
+              <div class="switch-header">
+                <span class="badge-admin-label"><i class="fa-solid fa-user-gear"></i> Administrativo</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="modal-enable-admin" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="switch-body" id="modal-admin-body">
+                <textarea id="modal-msg-admin" rows="3" placeholder="Ingrese el mensaje de alerta para admisión..."></textarea>
+                <div class="toggle-row">
+                  <span>Bloquear admisión si no valida</span>
+                  <label class="toggle-switch small-switch">
+                    <input type="checkbox" id="modal-block-admission">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Paciente -->
+            <div class="switch-card">
+              <div class="switch-header">
+                <span class="badge-patient-label"><i class="fa-solid fa-hospital-user"></i> Paciente</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="modal-enable-patient">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="switch-body disabled" id="modal-patient-body">
+                <textarea id="modal-msg-patient" rows="3" placeholder="Ingrese el mensaje para el portal/turnera..." disabled></textarea>
+                <div class="toggle-row">
+                  <span>Bloquear reserva de turno online</span>
+                  <label class="toggle-switch small-switch">
+                    <input type="checkbox" id="modal-block-turn" disabled>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary-outline" id="btn-modal-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="btn-modal-save">Guardar Regla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast-message">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-text">Cambios guardados con éxito</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
